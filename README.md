@@ -46,7 +46,7 @@ Install it from Termux:
 termux-open app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The Android SDK must include Android platform 35 and matching build-tools. The first Gradle build downloads Filament 1.82.0 Android libraries from Maven Central.
+The Android SDK must include Android platform 35 and matching build-tools. Filament 1.82.0 and its Android utilities are resolved from Maven Central; the matching runtime material compiler is downloaded separately from the official v1.82.0 release above.
 
 ## Initial graphics goals
 
