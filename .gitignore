@@ -1,0 +1,10 @@
+# Gradle / Android build output
+.gradle/
+build/
+**/build/
+local.properties
+*.iml
+
+# Local copy of the official Filament runtime material compiler.
+# It is downloaded by the README build instructions.
+app/libs/
