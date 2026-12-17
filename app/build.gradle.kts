@@ -33,6 +33,8 @@ android {
 
 dependencies {
     implementation("com.google.android.filament:filament-android:1.82.0")
-    implementation("com.google.android.filament:filamat-android:1.82.0")
+    // The 1.82.0 runtime compiler is taken from the matching official release AAR.
+    implementation(files("libs/filamat-v1.82.0-android.aar"))
+    implementation("androidx.annotation:annotation:1.9.1")
     implementation("com.google.android.filament:filament-utils-android:1.82.0")
 }
