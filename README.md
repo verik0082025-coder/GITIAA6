@@ -16,13 +16,20 @@ Filament is a production-grade physically based renderer designed to be efficien
 
 ## Build on an Android phone
 
-Use Termux with Java 17, Git, Gradle and an installed Android SDK:
+Use Termux with Java 17, Git, Gradle, curl and an installed Android SDK:
 
 ```sh
 pkg update
-pkg install git openjdk-17 gradle -y
+pkg install git openjdk-17 gradle curl -y
 git clone https://github.com/verik0082025-coder/GITIAA6.git
 cd GITIAA6
+
+# Download the matching 1.82.0 runtime material compiler from the official release.
+mkdir -p app/libs
+curl -L --fail --retry 3 \
+  -o app/libs/filamat-v1.82.0-android.aar \
+  https://github.com/google/filament/releases/download/v1.82.0/filamat-v1.82.0-android.aar
+
 gradle wrapper --gradle-version 8.9
 ./gradlew assembleDebug
 ```
