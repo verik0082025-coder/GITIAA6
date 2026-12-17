@@ -116,6 +116,39 @@ class MainActivity : Activity() {
         view.scene = scene
         view.isPostProcessingEnabled = true
 
+        // Screen-space reflections are disabled by default in Filament.
+        view.setScreenSpaceReflectionsOptions(
+            View.ScreenSpaceReflectionsOptions().apply {
+                enabled = true
+                thickness = 0.22f
+                bias = 0.025f
+                maxDistance = 60.0f
+                stride = 2.0f
+            }
+        )
+
+        // Keep the first mobile preset conservative while enabling contact depth.
+        view.setAmbientOcclusionOptions(
+            View.AmbientOcclusionOptions().apply {
+                enabled = true
+                radius = 0.45f
+                intensity = 0.8f
+                resolution = 0.5f
+                quality = View.QualityLevel.LOW
+            }
+        )
+
+        view.setBloomOptions(
+            View.BloomOptions().apply {
+                enabled = true
+                strength = 0.08f
+                resolution = 256
+                levels = 5
+                quality = View.QualityLevel.LOW
+            }
+        )
+        view.setAntiAliasing(View.AntiAliasing.FXAA)
+
         camera.setExposure(16.0f, 1.0f / 125.0f, 100.0f)
         camera.lookAt(
             0.0, 7.0, 18.0,
